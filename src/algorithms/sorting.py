@@ -1,4 +1,4 @@
-def bubble_sort(s: list[int]) -> list[int]:
+def bubble_sort(s: list[int | float]) -> list[int | float]:
     if not isinstance(s, list):
         raise TypeError("s должен быть списком с числами")
     if not s:
@@ -13,3 +13,38 @@ def bubble_sort(s: list[int]) -> list[int]:
         if not swapped:
             break
     return s_copy
+
+
+def merge(s1: list[int | float], s2: list[int | float]) -> list[int | float]:
+    if (not isinstance(s1, list)) or (not isinstance(s2, list)):
+        raise TypeError("s1 и s2 должны быть списками с числами")
+    cursor1 = 0
+    cursor2 = 0
+    s = []
+    while cursor1 <= len(s1) - 1:
+        while cursor2 <= len(s2) - 1:
+            if s1[cursor1] <= s2[cursor2]:
+                s.append(s1[cursor1])
+                cursor1 += 1
+                break
+            else:
+                s.append(s2[cursor2])
+                cursor2 += 1
+                break
+        else:
+            s.append(s1[cursor1])
+            cursor1 += 1
+    if cursor2 != len(s2):
+        s.extend(s2[cursor2:])
+    return s
+
+
+def merge_sort(s: list[int | float]) -> list[int | float]:
+    if not isinstance(s, list):
+        raise TypeError("s должен быть списком с числами")
+    if len(s) <= 1:
+        return s.copy()
+    middle = len(s) // 2
+    s_left = s[:middle]
+    s_right = s[middle:]
+    return merge(merge_sort(s_left), merge_sort(s_right))

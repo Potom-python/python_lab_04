@@ -1,4 +1,5 @@
 def stairs_recursive(n: int) -> int:
+    """Решение задачи про лестницы рекурсивно"""
     if not isinstance(n, int):
         raise TypeError("Число должно быть целым")
     if n < 0:
@@ -9,6 +10,7 @@ def stairs_recursive(n: int) -> int:
 
 
 def stairs_iteration(n: int) -> int:
+    """Решение задачи про лестницы методом итераций"""
     if not isinstance(n, int):
         raise TypeError("Число должно быть целым")
     if n < 0:

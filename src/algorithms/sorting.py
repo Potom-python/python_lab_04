@@ -1,4 +1,9 @@
 def bubble_sort(s: list[int | float]) -> list[int | float]:
+    """Сортировка Пузыриком
+
+    Работает на основе того, что после каждой итерации
+    наибольший элемент всплывает наверх
+    """
     if not isinstance(s, list):
         raise TypeError("s должен быть списком с числами")
     if not s:
@@ -16,6 +21,7 @@ def bubble_sort(s: list[int | float]) -> list[int | float]:
 
 
 def merge(s1: list[int | float], s2: list[int | float]) -> list[int | float]:
+    """Соединяет 2 списка в порядке возрастания"""
     if (not isinstance(s1, list)) or (not isinstance(s2, list)):
         raise TypeError("s1 и s2 должны быть списками с числами")
     cursor1 = 0
@@ -40,6 +46,10 @@ def merge(s1: list[int | float], s2: list[int | float]) -> list[int | float]:
 
 
 def merge_sort(s: list[int | float]) -> list[int | float]:
+    """Сортировка слиянием
+
+    Рекурсивно разбивает список на равные отрезки и соединяет их
+    """
     if not isinstance(s, list):
         raise TypeError("s должен быть списком с числами")
     if len(s) <= 1:
